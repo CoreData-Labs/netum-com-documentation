@@ -1,41 +1,40 @@
-
 package main
 
 import (
-	"context"         // Provides cancellation and request deadlines.
-	"crypto/sha256"  // Provides deterministic hashes for filename collision detection.
-	"encoding/hex"   // Converts hashes into hexadecimal strings.
-	"errors"         // Provides standard error inspection.
-	"fmt"            // Provides formatted messages.
-	"html"           // Decodes HTML entities.
-	"io"             // Provides stream reading and writing.
-	"log"            // Provides application logging.
-	"net/http"       // Provides HTTP client functionality.
-	"net/url"        // Provides URL parsing and manipulation.
-	"os"             // Provides filesystem operations.
-	"os/signal"      // Provides operating system signal handling.
-	"path/filepath"  // Provides filesystem path manipulation.
-	"regexp"         // Provides regular expression matching.
-	"strconv"        // Converts pagination numbers into strings.
-	"strings"        // Provides string manipulation.
-	"sync"           // Provides goroutine synchronization.
-	"sync/atomic"    // Provides atomic counters.
-	"syscall"        // Provides operating system signal constants.
-	"time"           // Provides timeouts and retry delays.
+	"context"       // Provides cancellation and request deadlines.
+	"crypto/sha256" // Provides deterministic hashes for filename collision detection.
+	"encoding/hex"  // Converts hashes into hexadecimal strings.
+	"errors"        // Provides standard error inspection.
+	"fmt"           // Provides formatted messages.
+	"html"          // Decodes HTML entities.
+	"io"            // Provides stream reading and writing.
+	"log"           // Provides application logging.
+	"net/http"      // Provides HTTP client functionality.
+	"net/url"       // Provides URL parsing and manipulation.
+	"os"            // Provides filesystem operations.
+	"os/signal"     // Provides operating system signal handling.
+	"path/filepath" // Provides filesystem path manipulation.
+	"regexp"        // Provides regular expression matching.
+	"strconv"       // Converts pagination numbers into strings.
+	"strings"       // Provides string manipulation.
+	"sync"          // Provides goroutine synchronization.
+	"sync/atomic"   // Provides atomic counters.
+	"syscall"       // Provides operating system signal constants.
+	"time"          // Provides timeouts and retry delays.
 )
 
 // Application configuration.
 const (
-	BaseURL                = "https://www.netum.net/pages/user-manuals"
-	SectionID              = "template--24137269280857__manual_library_japXag"
-	DownloadDirectory      = "PDFs"
-	FirstPage              = 1
-	LastPage               = 20
+	BaseURL                    = "https://www.netum.net/pages/user-manuals"
+	SectionID                  = "template--24137269280857__manual_library_japXag"
+	DownloadDirectory          = "PDFs"
+	FirstPage                  = 1
+	LastPage                   = 20
 	MaximumConcurrentDownloads = 4
-	MaximumRetryAttempts   = 3
-	InitialRetryDelay      = 2 * time.Second
-	MaximumHTMLSize        = 20 * 1024 * 1024
-	HTTPTimeout            = 90 * time.Second
+	MaximumRetryAttempts       = 3
+	InitialRetryDelay          = 2 * time.Second
+	MaximumHTMLSize            = 20 * 1024 * 1024
+	HTTPTimeout                = 90 * time.Second
 )
 
 // BrowserUserAgent contains the exact user agent supplied by the user.
